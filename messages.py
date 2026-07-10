@@ -29,10 +29,9 @@ class Messages:
     # MESSAGES :: DISPLAY
     # Display the list of messages
     ################################################## 
-    def display(self, user_level):
+    def display(self):
         for m in self._messages:
-            if control.can_read(user_level, m.get_control()):
-                m.display_properties()
+            m.display_properties()
 
     ##################################################
     # MESSAGES :: SHOW

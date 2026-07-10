@@ -30,6 +30,14 @@ USER_LEVELS = {
     "SeamanSly": PUBLIC
 }
 
+def get_level_names():
+    """Returns a list of valid level strings for prompting the user."""
+    return ["Public", "Confidential", "Privileged", "Secret"]
+
+def is_valid_level(level_str):
+    """Checks if the user typed a valid level name."""
+    return level_str in STR_TO_LEVEL
+
 def get_user_level(username):
     """Get the security clearance level of a user."""
     return USER_LEVELS.get(username, PUBLIC)

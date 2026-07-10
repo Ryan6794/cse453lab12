@@ -66,7 +66,7 @@ class Interact:
     ################################################## 
     def display(self):
         print("Messages:")
-        self._p_messages.display(self._level)
+        self._p_messages.display()
         print()
 
     ##################################################
@@ -74,10 +74,36 @@ class Interact:
     # Add a single message
     ################################################## 
     def add(self):
-        self._p_messages.add(self._prompt_for_line("message"),
-                             self._username,
-                             self._prompt_for_line("date"),
-                             self._level)
+        ##################################################
+    # INTERACT :: ADD
+    # Add a single message
+    ################################################## 
+        print(f"Valid levels: {', '.join(control.get_level_names())}")
+        target_level_str = self._prompt_for_line("classification level (e.g., Public, Secret)").capitalize()
+        
+        # Validate that the typed level actually exists
+        if not control.is_valid_level(target_level_str):
+            print(f"ERROR! '{target_level_str}' is not a valid security level.\n")
+            return
+
+        target_level = control.get_level_from_str(target_level_str)
+
+        # 2. Enforce the Star Property (No Write Down / Write Up is allowed)
+        if not control.can_write(self._level, target_level):
+            print(f"ERROR! Access Denied: You cannot write down to a {target_level_str} level.\n")
+            return
+
+        # 3. If valid, prompt for the message content and add it
+        message_text = self._prompt_for_line("message")
+        date_text = self._prompt_for_line("date")
+        
+        self._p_messages.add(message_text, self._username, date_text, target_level)
+        print("Message added successfully!\n")
+
+        # self._p_messages.add(self._prompt_for_line("message"),
+        #                      self._username,
+        #                      self._prompt_for_line("date"),
+        #                      self._level)
 
     ##################################################
     # INTERACT :: UPDATE
